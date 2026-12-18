@@ -39,6 +39,13 @@ class TestConvertdate(CalTestCase):
         am = hebrew.to_jd(1, hebrew.TISHRI, 1)
         self.assertEqual(julian.from_jd(am), (-3760, 10, 7))
 
+    def test_islamic_date_in_month_spanning_new_year(self):
+        # January 1, 2031 falls on 7 Ramadan in the calculated calendar.
+        for day, expected in [(1, (2031, 12, 15)), (7, (2031, 1, 1)), (8, (2031, 1, 2))]:
+            with self.subTest(day=day):
+                jd = islamic.to_jd_gregorianyear(2031, 9, day)
+                self.assertEqual(gregorian.from_jd(jd), expected)
+
     def test_islamic(self):
         self.assertEqual(self.jd, islamic.to_jd(*islamic.from_jd(self.jd)))
         self.reflexive(islamic)

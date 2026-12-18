@@ -50,13 +50,12 @@ def from_jd(jd):
 
 
 def to_jd_gregorianyear(gregorianyear, islamic_month, islamic_day):
-    # Gregorian year is either 578 or 623 years greater than Islamic year
-    # we'll first try 622 if conversion to gregorian isn't the same
-    # year that was passed to this method, then it must be 623.
+    # Find the first occurrence on or after January 1, which may fall
+    # partway through the requested Islamic month.
     jan1 = gregorian.to_jd(gregorianyear, 1, 1)
-    yi, mi, _ = from_jd(jan1)
+    yi, mi, di = from_jd(jan1)
 
-    if mi > islamic_month:
+    if (mi, di) > (islamic_month, islamic_day):
         yi = yi + 1
 
     return to_jd(yi, islamic_month, islamic_day)
