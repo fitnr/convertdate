@@ -4,7 +4,13 @@
 # Licensed under the MIT license:
 # http://opensource.org/licenses/MIT
 # Copyright (c) 2016, fitnr <fitnr@fakeisthenewreal>
-"""Convert dates between the Hijri calendar and the Gregorian and Julian calendars."""
+"""Convert dates between the Hijri calendar and the Gregorian and Julian calendars.
+
+Like the Gregorian module, years are numbered continuously (astronomical
+numbering) in the functions here: year 1 is 1 AH, year 0 is 1 BH, year -1
+is 2 BH, and so on. The historical Hijri era has no year zero; format()
+converts years before the epoch back to BH notation.
+"""
 from math import ceil, floor
 
 from . import gregorian
@@ -83,7 +89,23 @@ def monthcalendar(year, month):
     return monthcalendarhelper(start_weekday, monthlen)
 
 
-def format(year, month, day):
-    """Convert an Islamic date into a string with the format DD MONTH YYYY."""
+def format(year, month, day, style="long"):
+    """Convert an Islamic date into a string.
+
+    The long style (the default) gives DD MONTH YYYY, the short style
+    gives YYYY/MM/DD. Years before the Hijri epoch are shown in BH
+    notation, as in the Gregorian module's BCE handling (#60): year 0
+    is 1 BH, year -1 is 2 BH, and so on.
+    """
     # pylint: disable=redefined-builtin
-    return "{0:d} {1:} {2:d}".format(day, MONTHS[month - 1], year)
+    era = ""
+    if year <= 0:
+        year = (year - 1) * -1
+        era = " BH"
+
+    if style == "long":
+        return "{0:d} {1:} {2:d}{3:}".format(day, MONTHS[month - 1], year, era)
+    elif style == "short":
+        return "{0:d}/{1:d}/{2:d}{3:}".format(year, month, day, era)
+
+    raise ValueError("style must be 'long' or 'short'")
