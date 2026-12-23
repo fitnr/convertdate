@@ -45,8 +45,12 @@ def leap(year):
 def month_length(year, month):
     if month == 2:
         daysinmonth = 29 if leap(year) else 28
+    elif month in HAVE_30_DAYS:
+        daysinmonth = 30
+    elif month in HAVE_31_DAYS:
+        daysinmonth = 31
     else:
-        daysinmonth = 30 if month in HAVE_30_DAYS else 31
+        raise ValueError("Invalid month: {}".format(month))
 
     return daysinmonth
 
