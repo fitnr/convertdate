@@ -92,6 +92,13 @@ class TestGregorian(CalTestCase):
         assert julian.from_jd(julian.to_jd(1, 1, 1) - 1) == (0, 12, 31)
         self.assertEqual(gregorian.from_jd(gregorian.to_jd(1, 1, 1) - 1), (0, 12, 31))
 
+    def test_month_out_of_range(self):
+        for convert in (gregorian.to_jd, gregorian.to_jd2):
+            for month in (0, 13):
+                with self.subTest(convert=convert.__name__, month=month):
+                    with self.assertRaises(ValueError):
+                        convert(2024, month, 1)
+
     def test_legal_date(self):
         self.assertRaises(ValueError, gregorian.to_jd, 1900, 2, 29)
         self.assertRaises(ValueError, gregorian.to_jd, 2014, 2, 29)

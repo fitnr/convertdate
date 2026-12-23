@@ -7,6 +7,14 @@ C = 2266295.5
 
 
 class TestJulian(CalTestCase):
+    def test_month_out_of_range(self):
+        for month in (0, 13):
+            with self.subTest(month=month):
+                with self.assertRaises(ValueError):
+                    julian.month_length(2024, month)
+                with self.assertRaises(ValueError):
+                    julian.to_jd(2024, month, 1)
+
     def test_julian_legal_date(self):
         try:
             julian.to_jd(1900, 2, 29)
