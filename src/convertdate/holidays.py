@@ -218,9 +218,9 @@ def halloween(year):
 
 
 def election_day(year):
-    """In most jurisdictions in the United States, Election day occurs on
-    the first Tuesday in November."""
-    return nth_day_of_month(1, TUE, NOV, year)
+    """Return the Tuesday after the first Monday of November."""
+    first_monday = nth_day_of_month(1, MON, NOV, year)[2]
+    return year, NOV, first_monday + 1
 
 
 def veterans_day(year, observed=None):

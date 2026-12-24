@@ -282,6 +282,11 @@ class TestHolidays(unittest.TestCase):
         assert self.h.veterans_day == (2015, 11, 11)
         assert self.h.martin_luther_king_day == (2015, 1, 19)
 
+    def test_election_day_follows_first_monday(self):
+        for year, day in [(2016, 8), (2020, 3), (2022, 8), (2024, 5)]:
+            with self.subTest(year=year):
+                self.assertEqual(holidays.election_day(year), (year, 11, day))
+
     def test_usa_holidays_observed(self):
         self.assertSequenceEqual(holidays.independence_day(2015), (2015, 7, 4))
         assert holidays.independence_day(2015, True) == (2015, 7, 3)
