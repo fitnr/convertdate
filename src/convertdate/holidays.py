@@ -245,8 +245,8 @@ def armistice_day(year):
 
 
 def thanksgiving(year, country='usa'):
-    """In the United States, Thanksgiving is celebrated on the last Thursday
-    of November. In Canada, on the second Monday of October.
+    """In the United States, Thanksgiving is celebrated on the fourth Thursday
+    of November since 1942. In Canada, on the second Monday of October.
 
     Arguments:
         year (int): Gregorian year
@@ -255,7 +255,7 @@ def thanksgiving(year, country='usa'):
     if country == 'usa':
         if year in [1940, 1941]:
             return nth_day_of_month(3, THU, NOV, year)
-        elif year == 1939:
+        elif year == 1939 or year >= 1942:
             return nth_day_of_month(4, THU, NOV, year)
 
         return nth_day_of_month(0, THU, NOV, year)
