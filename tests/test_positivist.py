@@ -2,7 +2,7 @@
 import unittest
 
 from convertdate.data import positivist as data
-from convertdate.positivist import EPOCH, dayname, festival, from_gregorian, from_jd, legal_date, to_gregorian, to_jd
+from convertdate.positivist import EPOCH, dayname, festival, from_gregorian, from_jd, legal_date, to_gregorian, to_jd, weekday
 
 
 class TestGregorian(unittest.TestCase):
@@ -88,6 +88,10 @@ class TestGregorian(unittest.TestCase):
         self.assertEqual(dayname(228, 1, 1), ('Moses', "Cadmus"))
         self.assertEqual(dayname(227, 1, 1), ('Moses', "Prometheus"))
         self.assertEqual(dayname(1, 1, 1), ('Moses', "Prometheus"))
+
+    def test_weekday(self):
+        # 0 = Monday ... 6 = Sunday; every 28-day month starts on a Monday
+        self.assertEqual([weekday(day) for day in range(1, 29)], list(range(7)) * 4)
 
     def test_festival(self):
         self.assertIsNone(festival(1, 2))

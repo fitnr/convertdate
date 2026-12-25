@@ -153,7 +153,7 @@ def weekday(day):
     Gives the weekday (0=Monday) of a positivist month and day.
     Note that the festival month does not have a day.
     """
-    return (day % 7) - 1
+    return (day - 1) % 7
 
 
 def festival(month, day):
