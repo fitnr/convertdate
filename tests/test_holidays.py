@@ -70,6 +70,13 @@ class TestHolidays(unittest.TestCase):
 
         assert holidays.thanksgiving(2015, 'canada') == (2015, 10, 12)
 
+    def test_us_thanksgiving_with_five_thursdays(self):
+        # Before the federal rule it was the last Thursday; from 1942 it
+        # is the fourth, even if November has a fifth Thursday.
+        for year, expected in ((1933, 30), (1944, 23), (2018, 22), (2023, 23)):
+            with self.subTest(year=year):
+                self.assertEqual(holidays.thanksgiving(year), (year, 11, expected))
+
     def test_easterWestern(self):
         easters = [
             (1994, 4, 3),
