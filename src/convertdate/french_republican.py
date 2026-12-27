@@ -185,8 +185,9 @@ def _to_jd_schematic(year, month, day, method):
         y5 = -365
 
     elif method in (100, 'romme'):
-        year = year - 13
-        y5 = DAYS_IN_YEAR * 12 + 3
+        # Count cycles from year 1, so that they end on years divisible by 100 and 400.
+        # From year 13 on, this gives as many leap days as the years 3, 7 and 11 did.
+        year = year - 1
 
         leap_suppression_yrs = 100.0
         leap_suppression_days = 36524  # leap_cycle_days * 25 - 1
@@ -198,8 +199,9 @@ def _to_jd_schematic(year, month, day, method):
         over_cycle_days = 1460969  # intercal_cycle_days * 10 - 1
 
     elif method in (128, 'madler'):
-        year = year - 17
-        y5 = DAYS_IN_YEAR * 16 + 4
+        # Count cycles from year 1, so that they end on years divisible by 128.
+        # From year 17 on, this gives as many leap days as the years 3, 7, 11 and 15 did.
+        year = year - 1
 
         leap_suppression_days = 46751  # 32 * leap_cycle_days - 1
         leap_suppression_yrs = 128
@@ -281,9 +283,7 @@ def _from_jd_schematic(jd, method):
     elif method in (100, 'romme'):
         # Year 15 is not a leap year
         # Year 16 is leap, then multiples of 4, not multiples of 100, yes multiples of 400
-        y5 = 12
-        J = J - DAYS_IN_YEAR * 12 - 3
-
+        # Cycles are counted from year 1, see _to_jd_schematic
         leap_suppression_yrs = 100.0
         leap_suppression_days = 36524  # LEAP_CYCLE_DAYS * 25 - 1
 
@@ -301,9 +301,7 @@ def _from_jd_schematic(jd, method):
 
     elif method in (128, 'madler'):
         # Year 15 is a leap year, then year 20 and multiples of 4, not multiples of 128
-        y5 = 16
-        J = J - DAYS_IN_YEAR * 16 - 4
-
+        # Cycles are counted from year 1, see _to_jd_schematic
         leap_suppression_yrs = 128
         leap_suppression_days = 46751  # 32 * leap_cycle_days - 1
 
@@ -311,8 +309,12 @@ def _from_jd_schematic(jd, method):
         raise ValueError("Unknown leap year method. Try: continuous, romme, madler or equinox")
 
     if leap_suppression_days:
-        y2 = trunc(J / leap_suppression_days) * leap_suppression_yrs
-        J = J % leap_suppression_days
+        cycles = trunc(J / leap_suppression_days)
+        # The leap day that ends a 400-year cycle belongs to its last century
+        if intercal_cycle_days and cycles == 4:
+            cycles = 3
+        y2 = cycles * leap_suppression_yrs
+        J = J - cycles * leap_suppression_days
 
     y3 = trunc(J / LEAP_CYCLE_DAYS) * LEAP_CYCLE_YEARS
 

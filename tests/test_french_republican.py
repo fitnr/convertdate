@@ -42,6 +42,11 @@ romme = [
     ((222, 1, 1), (2013, 9, 22)),
     ((223, 1, 1), (2014, 9, 22)),
     ((225, 1, 1), (2016, 9, 22)),
+    ((100, 13, 5), (1892, 9, 21)),
+    ((101, 1, 1), (1892, 9, 22)),
+    ((112, 13, 6), (1904, 9, 22)),
+    ((400, 13, 6), (2192, 9, 21)),
+    ((401, 1, 1), (2192, 9, 22)),
 ]
 
 continuous = [
@@ -80,6 +85,9 @@ madler = [
     ((224, 1, 1), (2015, 9, 23)),
     ((224, 13, 6), (2016, 9, 22)),
     ((225, 1, 1), (2016, 9, 23)),
+    ((128, 13, 5), (1920, 9, 22)),
+    ((129, 1, 1), (1920, 9, 23)),
+    ((144, 13, 6), (1936, 9, 22)),
 ]
 
 
@@ -236,6 +244,15 @@ class TestFrenchRepublican(unittest.TestCase):
         self.assertEqual(self.jd, fr.to_jd(*fr.from_jd(self.jd, method='romme'), method=100))
         self.assertEqual(self.x, fr.to_jd(*fr.from_jd(self.x, method=100), method=100))
         assert self.j == fr.to_jd(*fr.from_jd(self.j, method=100), method=100)
+
+    def test_french_republican_schematic_year_lengths(self):
+        for method in ('romme', 'madler', 'continuous'):
+            for year in range(1, 1000):
+                length = fr.to_jd(year + 1, 1, 1, method=method) - fr.to_jd(year, 1, 1, method=method)
+                self.assertEqual(365 + fr.leap(year, method), length, (method, year))
+
+                last_day = (year, 13, 5 + fr.leap(year, method))
+                self.assertEqual(last_day, fr.from_jd(fr.to_jd(*last_day, method=method), method=method))
 
     # Continuous (4)
 
