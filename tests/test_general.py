@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import time
+import warnings
 from datetime import datetime, timezone
 
 from convertdate import coptic, dublin, gregorian, hebrew, islamic, iso, julian, julianday, ordinal, persian, utils
@@ -149,3 +150,14 @@ class TestConvertdate(CalTestCase):
         self.assertSequenceType(iso.from_gregorian(2020, 6, 4), int)
         self.assertSequenceType(julian.from_gregorian(2020, 6, 4), int)
         self.assertSequenceType(persian.from_gregorian(2020, 6, 4), int)
+
+    def test_hebrew_deprecation_warnings(self):
+        """Only calling month_days directly raises a deprecation warning."""
+        with warnings.catch_warnings():
+            warnings.simplefilter('error')
+            self.assertEqual(hebrew.from_gregorian(2014, 10, 31), (5775, 8, 7))
+            self.assertEqual(hebrew.to_gregorian(5775, 8, 7), (2014, 10, 31))
+            self.assertEqual(hebrew.monthcalendar(5775, 8).pop().pop(6), 29)
+
+        with self.assertWarns(DeprecationWarning):
+            self.assertEqual(hebrew.month_days(5775, 8), 29)
