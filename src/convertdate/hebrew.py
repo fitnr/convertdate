@@ -147,13 +147,13 @@ def to_jd(year, month, day):
 
     if month < TISHRI:
         for m in range(TISHRI, months + 1):
-            jd += month_days(year, m)
+            jd += month_length(year, m)
 
         for m in range(NISAN, month):
-            jd += month_days(year, m)
+            jd += month_length(year, m)
     else:
         for m in range(TISHRI, month):
-            jd += month_days(year, m)
+            jd += month_length(year, m)
 
     return int(jd) + 0.5
 
@@ -173,7 +173,7 @@ def from_jd(jd):
         first = 1
 
     month = i = first
-    while jd > to_jd(year, i, month_days(year, i)):
+    while jd > to_jd(year, i, month_length(year, i)):
         i += 1
         month += 1
 
@@ -218,7 +218,7 @@ def to_gregorian(year, month, day):
 
 def monthcalendar(year, month):
     start_weekday = jwday(to_jd(year, month, 1))
-    monthlen = month_days(year, month)
+    monthlen = month_length(year, month)
     return monthcalendarhelper(start_weekday, monthlen)
 
 
